@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Salary Advance — Personal Tracker</title>
+<style>
+:root{--bg:#080c16;--panel:#111827;--panel2:#151f31;--line:#26344b;--text:#edf3ff;--muted:#91a0b8;--cyan:#53d6e8;--violet:#9b8cff;--green:#52d6a0;--red:#ff7887}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172442 0,transparent 42%),radial-gradient(ellipse at 100% 10%,#211b48 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{width:min(1100px,92%);margin:auto;padding:28px 0 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#08101c;font-weight:900;font-size:20px;box-shadow:0 8px 28px #53d6e833}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase}.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.pill{border:1px solid #29415b;border-radius:30px;padding:7px 12px;color:#b7c7df;font-size:12px}
+.hero{padding:30px;border:1px solid #263650;border-radius:24px;background:linear-gradient(120deg,#17253cdd,#171b32dd);box-shadow:0 20px 60px #0005;position:relative;overflow:hidden;animation:rise .8s both}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-70px;top:-130px;background:#7c72ff22;filter:blur(5px)}.hero h2{font-size:clamp(25px,5vw,38px);line-height:1.15;margin:8px 0 10px}.hero p{color:var(--muted);margin:0;max-width:650px}.hero strong{color:var(--cyan)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes glow{50%{box-shadow:0 0 25px #53d6e833}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.card,.panel{background:linear-gradient(145deg,#121c2d,#0f1726);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 12px 35px #0002}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:clamp(21px,4vw,29px);font-weight:750;margin-top:7px;letter-spacing:-.6px}.cyan{color:var(--cyan)}.green{color:var(--green)}.red{color:var(--red)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel h3{margin:0 0 15px;font-size:16px}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}input,select,button{font:inherit}input,select{width:100%;background:#0a1220;color:var(--text);border:1px solid #2a3a52;border-radius:11px;padding:11px 12px;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #53d6e81c}label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.field{min-width:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;transition:.2s transform,.2s filter}.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.primary{background:linear-gradient(100deg,var(--cyan),#8a9cff);color:#07111d}.secondary{background:#1c2b41;color:#dce8fb;border:1px solid #344762}.danger{background:#3a1d2b;color:#ff9eaa;border:1px solid #633044}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.chartbox{height:230px;position:relative}.chartbox canvas{width:100%;height:100%}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.transactions{display:flex;flex-direction:column;gap:8px;max-height:390px;overflow:auto}.tx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #24334a;background:#0c1523;border-radius:13px}.tx small{display:block;color:var(--muted);margin-top:2px}.txamt{font-weight:750;white-space:nowrap}.tag{font-size:10px;color:var(--cyan);border:1px solid #275064;padding:2px 7px;border-radius:20px;margin-left:5px}.empty{color:var(--muted);text-align:center;padding:30px 10px}.foot{color:#718099;text-align:center;font-size:11px;margin-top:22px}.notice{font-size:12px;color:#aebbd0;background:#111d2e;border:1px solid #2a3a52;border-radius:12px;padding:11px;margin-top:14px}.hidden{display:none!important}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.hero{padding:23px}.wrap{padding-top:18px}.top{margin-bottom:18px}}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.stats{gap:9px}.card{padding:14px}.pill{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">₹</div><div><div class="eyebrow">PERSONAL FINANCE</div><h1>Salary Advance Tracker</h1></div></div><div class="pill">PRIVATE · ON THIS DEVICE</div></header>
+<section class="hero"><div class="eyebrow">YOUR MONEY, IN CONTROL</div><h2>Track every advance.<br><strong>Know what remains.</strong></h2><p>A clean monthly view of your salary, advances and remaining balance — with a live market-style graph.</p></section>
+<section class="stats">
+<div class="card"><div class="stat-label">MONTHLY SALARY</div><div class="stat-value" id="salaryStat">₹12,000</div></div>
+<div class="card"><div class="stat-label">ADVANCE TAKEN</div><div class="stat-value cyan" id="advanceStat">₹0</div></div>
+<div class="card"><div class="stat-label">SALARY REMAINING</div><div class="stat-value green" id="remainingStat">₹12,000</div></div>
+</section>
+<div class="grid">
+<section class="panel">
+<h3 id="formTitle">＋ Add salary advance</h3>
+<div class="formgrid">
+<div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+<div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" min="1" step="1" placeholder="e.g. 500"></div>
+<div class="field"><label for="method">Payment method</label><select id="method"><option>GPay</option><option>Cash</option><option>Bank Transfer</option><option>Other</option></select></div>
+<div class="field"><label for="note">Note (optional)</label><input id="note" type="text" maxlength="70" placeholder="Short note"></div>
+</div>
+<div class="actions"><button class="btn primary" id="saveBtn">Save entry</button><button class="btn secondary hidden" id="cancelBtn">Cancel edit</button></div>
+<div class="notice">Entries are saved in this browser on this device. Export a backup regularly, especially before clearing browser data or changing phones.</div>
+</section>
+<section class="panel">
+<h3>Advance trend</h3>
+<div class="filters"><div><label for="monthFilter">Month</label><select id="monthFilter"></select></div><div><label for="yearFilter">Year</label><select id="yearFilter"></select></div></div>
+<div class="chartbox"><canvas id="chart"></canvas></div>
+<div class="stat-label">Cumulative advance taken during selected month</div>
+</section>
+</div>
+<section class="panel" style="margin-top:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Transaction history</h3><div class="actions" style="margin:0"><button class="btn secondary" id="exportBtn">↓ Backup</button><button class="btn secondary" id="importBtn">↑ Restore</button><input id="fileInput" type="file" accept="application/json" class="hidden"></div></div>
+<div class="filters" style="margin-top:14px"><div><label for="listMonth">List month</label><select id="listMonth"></select></div><div><label for="listYear">List year</label><select id="listYear"></select></div></div>
+<div class="transactions" id="transactions"></div>
+</section>
+<div class="foot">SALARY ADVANCE TRACKER · ₹12,000 BASE SALARY · YOUR DATA STAYS IN THIS BROWSER</div>
+</div>
+<script>
+const KEY='salaryAdvanceTracker_v1', SALARY=12000;
+let entries=[], editing=null;
+const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
+const today=new Date(), dateStr=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+function load(){try{entries=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(entries))entries=[]}catch{entries=[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(entries))}
+function monthOptions(sel){sel.innerHTML='<option value="all">All months</option>'+Array.from({length:12},(_,i)=>`<option value="${i}">${new Date(2000,i,1).toLocaleString('en',{month:'long'})}</option>`).join('')}
+function yearOptions(sel){let years=[...new Set([today.getFullYear(),...entries.map(e=>Number(e.date.slice(0,4)))])].sort((a,b)=>b-a);sel.innerHTML='<option value="all">All years</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('')}
+function filtered(m,y){return entries.filter(e=>(m==='all'||Number(e.date.slice(5,7))-1===Number(m))&&(y==='all'||Number(e.date.slice(0,4))===Number(y))).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id)}
+function currentSelection(){return [ $('monthFilter').value,$('yearFilter').value ]}
+function render(){const [m,y]=currentSelection(), data=filtered(m,y), total=data.reduce((s,e)=>s+Number(e.amount),0);$('salaryStat').textContent=money(SALARY);$('advanceStat').textContent=money(total);$('remainingStat').textContent=money(SALARY-total);$('remainingStat').className='stat-value '+(SALARY-total<0?'red':'green');drawChart(data);renderList();yearOptions($('yearFilter'));yearOptions($('listYear'))}
+function renderList(){let data=filtered($('listMonth').value,$('listYear').value).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id), root=$('transactions');root.innerHTML='';if(!data.length){root.innerHTML='<div class="empty">No advances recorded for this period yet.</div>';return}data.forEach(e=>{let d=document.createElement('div');d.className='tx';let left=document.createElement('div');left.innerHTML=`<strong>${e.method}</strong><span class="tag">${e.method}</span><small>${e.date}${e.note?' · '+escapeHtml(e.note):''}</small>`;let right=document.createElement('div');right.style.textAlign='right';right.innerHTML=`<div class="txamt">${money(e.amount)}</div><div class="actions" style="justify-content:flex-end;margin-top:5px"><button class="btn secondary" style="padding:5px 9px;font-size:11px" data-edit="${e.id}">Edit</button><button class="btn danger" style="padding:5px 9px;font-size:11px" data-del="${e.id}">Delete</button></div>`;d.append(left,right);root.append(d)});root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(Number(b.dataset.edit)));root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>remove(Number(b.dataset.del)))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawChart(data){let c=$('chart'),ctx=c.getContext('2d'),r=c.getBoundingClientRect(),ratio=devicePixelRatio||1;c.width=r.width*ratio;c.height=r.height*ratio;ctx.scale(ratio,ratio);let w=r.width,h=r.height,p=28;ctx.clearRect(0,0,w,h);ctx.font='10px system-ui';ctx.fillStyle='#8191aa';let vals=[0],sum=0;data.forEach(e=>{sum+=Number(e.amount);vals.push(sum)});let max=Math.max(SALARY,...vals)*1.12;for(let i=0;i<4;i++){let y=p+(h-2*p)*i/3;ctx.strokeStyle='#26344b';ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(w-p,y);ctx.stroke();ctx.fillText(money(max*(1-i/3)),2,y-4)}let pts=vals.map((v,i)=>({x:p+(w-2*p)*(vals.length===1?0:i/(vals.length-1)),y:h-p-(h-2*p)*v/max}));if(pts.length){let g=ctx.createLinearGradient(0,p,0,h-p);g.addColorStop(0,'#53d6e855');g.addColorStop(1,'#53d6e800');ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.lineTo(pts[pts.length-1].x,h-p);ctx.lineTo(pts[0].x,h-p);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.strokeStyle='#53d6e8';ctx.lineWidth=2.5;ctx.stroke();pts.forEach(pt=>{ctx.beginPath();ctx.arc(pt.x,pt.y,3,0,Math.PI*2);ctx.fillStyle='#a5f2fa';ctx.fill()})}}
+function resetForm(){editing=null;$('date').value=dateStr(today);$('amount').value='';$('method').value='GPay';$('note').value='';$('formTitle').textContent='＋ Add salary advance';$('saveBtn').textContent='Save entry';$('cancelBtn').classList.add('hidden')}
+function edit(id){let e=entries.find(x=>x.id===id);if(!e)return;editing=id;$('date').value=e.date;$('amount').value=e.amount;$('method').value=e.method;$('note').value=e.note||'';$('formTitle').textContent='✎ Edit advance';$('saveBtn').textContent='Update entry';$('cancelBtn').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function remove(id){if(!confirm('Delete this advance entry?'))return;entries=entries.filter(e=>e.id!==id);persist();refresh()}
+function refresh(){yearOptions($('yearFilter'));yearOptions($('listYear'));render()}
+$('saveBtn').onclick=()=>{let date=$('date').value,amount=Number($('amount').value);if(!date||!Number.isFinite(amount)||amount<=0){alert('Please enter a valid date and amount.');return}let item={id:editing??Date.now(),date,amount,method:$('method').value,note:$('note').value.trim()};if(editing!==null)entries=entries.map(e=>e.id===editing?item:e);else entries.push(item);persist();resetForm();refresh()};
+$('cancelBtn').onclick=resetForm;
+$('monthFilter').onchange=render;$('yearFilter').onchange=render;$('listMonth').onchange=renderList;$('listYear').onchange=renderList;
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({salary:SALARY,entries},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='salary-advance-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.entries)||!confirm('Restore backup? This will replace the entries currently stored in this browser.'))return;entries=x.entries;persist();refresh();alert('Backup restored.')}catch{alert('That backup file could not be read.')}ev.target.value=''};
+monthOptions($('monthFilter'));monthOptions($('listMonth'));$('date').value=dateStr(today);load();$('monthFilter').value=String(today.getMonth());$('yearFilter').value=String(today.getFullYear());$('listMonth').value='all';$('listYear').value=String(today.getFullYear());refresh();
+window.addEventListener('resize',()=>drawChart(filtered(...currentSelection())));
+</script>
+</body></html>
